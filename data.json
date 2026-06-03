@@ -14,7 +14,7 @@
       "company": "Pecan AI",
       "title": "Machine Learning Engineer Team Lead",
       "date": "2022 - Present",
-      "description": ""
+      "description": "Leading the team responsible for Pecan AI's AutoML pipeline, turning raw customer data into production-grade predictive models at scale. Drive the architecture and delivery of the training, orchestration, and model-serving infrastructure that powers the platform's core predictive capabilities."
     },
     {
       "company": "BeyondMinds",
@@ -62,8 +62,17 @@
     }
   ],
   "skills": [
-    ["Python, C#, Java", "Kubernetes, Airflow"],
-    ["Machine & Deep Learning", "Spark, PyTorch"],
-    ["SQL & NoSQL Modeling", "Elastic, Snowflake"]
+    [
+      "Python, C#, Java",
+      "Kubernetes, Airflow"
+    ],
+    [
+      "Machine & Deep Learning",
+      "Spark, PyTorch"
+    ],
+    [
+      "SQL & NoSQL Modeling",
+      "Elastic, Snowflake"
+    ]
   ]
 }

@@ -1,9 +1,11 @@
 {
   "private": true,
   "scripts": {
+    "build": "node scripts/build.js",
     "generate-pdf": "node scripts/generate-pdf.js"
   },
   "devDependencies": {
-    "puppeteer": "^24.2.1"
+    "puppeteer-core": "^26.1.0",
+    "yaml": "^2.9.1"
   }
 }

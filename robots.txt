@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: http://www.afikbar.com/sitemap.xml
+Sitemap: https://afikbar.com/sitemap.xml

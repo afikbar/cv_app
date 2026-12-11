@@ -76,65 +76,46 @@ body {
   line-height: 1.2;
 }
 
-.header-tagline {
+.header-headline {
   color: var(--accent);
-  font-size: 1rem;
+  font-size: 1.1rem;
   margin-top: 0.15rem;
 }
 
-.header-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+.header-tagline {
+  color: var(--text-muted);
+  font-size: 0.85rem;
 }
 
 /* ---- Contact links ---- */
 
 .contact-links {
+  list-style: none;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 0.15rem;
+  font-size: 0.8rem;
 }
 
-.contact-item {
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: center;
-  gap: 0.4rem;
-  text-decoration: none;
+.contact-links a {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  text-decoration: none;
   white-space: nowrap;
   transition: color 0.3s;
 }
 
-.contact-item i {
-  font-size: 1rem;
-  flex-shrink: 0;
-  width: 1.2rem;
-  text-align: center;
-}
-
-.contact-item:hover {
+.contact-links a:hover {
   color: var(--accent);
 }
-
 
 /* ---- Section titles ---- */
 
 .section-title {
   font-weight: 700;
   font-size: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 0.6rem;
-}
-
-.section-icon {
   color: var(--accent);
-  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
 }
 
 .section-content {
@@ -154,7 +135,6 @@ body {
   flex-wrap: wrap;
   font-size: 0.95rem;
   font-weight: normal;
-  margin: 0;
 }
 
 .entry-subtitle {
@@ -167,31 +147,34 @@ body {
   white-space: nowrap;
 }
 
-.entry-description {
+.entry-highlights {
   font-size: 0.9rem;
-  padding-left: 0.5rem;
+  padding-left: 1.25rem;
   color: var(--text-muted);
-  margin-top: 0.1rem;
+  margin: 0.15rem 0 0.4rem;
 }
 
-/* ---- Skills table ---- */
-
-.skills-table {
-  width: 100%;
-  border-collapse: collapse;
+.entry-highlights li {
+  margin-bottom: 0.15rem;
 }
 
-.skills-table td {
-  padding: 0.4rem 0.6rem;
-  font-size: 0.9rem;
-  vertical-align: middle;
-}
-
-.skill-icon {
+.entry-highlights li::marker {
   color: var(--accent);
-  font-size: 1.1rem;
-  vertical-align: middle;
-  margin-right: 0.2rem;
+}
+
+/* ---- Skills ---- */
+
+.skills {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.skills b {
+  color: var(--text);
 }
 
 /* ---- Responsive ---- */
@@ -210,17 +193,8 @@ body {
     align-items: flex-start;
   }
 
-  .header-right {
-    width: 100%;
-    align-items: flex-start;
-  }
-
   .contact-links {
     align-items: flex-start;
-  }
-
-  .contact-item {
-    flex-direction: row;
   }
 
   .entry-header {
@@ -229,11 +203,6 @@ body {
 
   .entry-date {
     font-size: 0.75rem;
-  }
-
-  .skills-table td {
-    display: block;
-    padding: 0.25rem 0.6rem;
   }
 }
 
@@ -247,23 +216,24 @@ body {
   body {
     background: #fff;
     min-height: auto;
+    line-height: 1.4;
+  }
+
+  /* Block layout: Chrome ignores break-after: avoid inside flex containers */
+  .page,
+  .cv-body {
+    display: block;
   }
 
   .page {
     max-width: 100%;
-    padding: 0.5rem 0;
-    gap: 0.15rem;
-  }
-
-  .cv-body {
-    gap: 0.15rem;
+    padding: 0;
   }
 
   .card {
     box-shadow: none;
     border-radius: 0;
-    padding: 0.5rem 0.25rem;
-    break-inside: avoid;
+    padding: 0.25rem;
   }
 
   .header {
@@ -271,27 +241,44 @@ body {
     border-bottom: 1px solid #e0e0e0;
   }
 
-  .contact-item[title="Download CV"] {
-    display: none;
-  }
-
-  .contact-item {
-    color: var(--text-muted);
-  }
-
   .section-title {
     margin-bottom: 0.3rem;
-  }
-
-  .entry {
-    margin-bottom: 0.25rem;
+    break-after: avoid;
   }
 
   .section-content {
     padding-left: 0.75rem;
   }
 
-  .skills-table td {
-    padding: 0.25rem 0.6rem;
+  .entry {
+    margin-bottom: 0.25rem;
+    break-inside: avoid;
+  }
+
+  /* Inline dates: PDF parsers (ATS) read a right-aligned date column apart from its role */
+  .entry-header {
+    display: block;
+  }
+
+  .entry-date::before {
+    content: '·';
+    margin: 0 0.4rem;
+  }
+
+  .entry-highlights,
+  .skills {
+    font-size: 0.85rem;
+  }
+
+  .entry-highlights {
+    margin-bottom: 0.2rem;
+  }
+
+  .entry-highlights li {
+    margin-bottom: 0.1rem;
+  }
+
+  .skills {
+    gap: 0.15rem;
   }
 }

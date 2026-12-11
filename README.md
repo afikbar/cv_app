@@ -1,53 +1,62 @@
 # CV App
 
-Static CV / resume site deployed on GitHub Pages.
+Static CV / resume site at [afikbar.com](https://afikbar.com), deployed on GitHub Pages, plus a PDF version of the same CV.
 
 ## How it works
 
-All content is driven by a single **`data.json`** file. The page loads it at runtime and renders every section with vanilla JavaScript — no build step, no framework.
+All content lives in **`cv.yaml`**. A small Node build renders it into a static page and a PDF:
 
 ```
-data.json  →  js/app.js (fetch + render)  →  index.html
+cv.yaml + css/style.css  →  scripts/build.js         →  _site/index.html
+                         →  scripts/generate-pdf.js  →  _site/assets/files/Afik_CV.pdf
 ```
+
+Both go through `scripts/render.js`, which renders the page for a target:
+
+- **web**: no phone number, links to the PDF
+- **pdf**: includes the phone number, styled by the `@media print` rules in `css/style.css`
+
+The served HTML contains the full CV (no client-side JS), so search engines and link previews see the content.
 
 ## Editing your CV
 
-Open `data.json` and edit any section:
+Edit `cv.yaml`:
 
-- **experience** — add/remove objects in the `experience` array
-- **education** — add/remove objects in the `education` array
-- **skills** — each inner array is a table row; items are columns
-- **contact** — email, phone, GitHub, LinkedIn, CV file link
-- **about** — the short bio text
+- **headline** / **tagline**: shown under the name, and used in the page's description and link preview
+- **skills**: a map from group name to a comma-separated list of skills
+- **experience** / **education**: one item per role or school, newest first, each with optional **highlights** (rendered as bullets)
+- **military** / **volunteering**: one item per role, with `organization`, `role` and `date`
+- **contact**: email, phone (PDF only), GitHub, LinkedIn, and the PDF path
 
-Commit and push — GitHub Actions deploys automatically.
+Keep each entry's heading line (name, role, date) short, about 65 characters at most: on longer lines, PDF text extractors (and ATS parsers) separate the date from its role. Put extra detail in a highlight instead.
+
+Commit and push. GitHub Actions builds and deploys from `master`.
 
 ## Local development
 
-Serve the repo root with any static file server:
-
 ```bash
-npx serve .
-# or
-python3 -m http.server
+npm install
+npm run build
+npm run generate-pdf
+python3 -m http.server -d _site
 ```
 
-Then open `http://localhost:3000` (or `:8000` for Python).
+Then open `http://localhost:8000`. `generate-pdf` uses your installed Google Chrome (via `puppeteer-core`) and must run after `build`, which recreates `_site/`.
 
 ## Deployment
 
-GitHub Actions (`.github/workflows/deploy.yml`) deploys to GitHub Pages on every push to `master`. The `CNAME` file configures the custom domain.
+`.github/workflows/deploy.yml` runs the build and PDF steps and deploys `_site/` to GitHub Pages on every push to `master`. The `CNAME` file sets the custom domain and the site URL used in the page's meta tags.
 
 ## File structure
 
 ```
-├── index.html           # HTML shell
-├── data.json            # All CV content (edit this)
-├── css/style.css        # Styles
-├── js/app.js            # Rendering logic
-├── assets/
-│   ├── favicon.ico
-│   └── files/           # Downloadable files (CV PDF, etc.)
+├── cv.yaml              # All CV content (edit this)
+├── css/style.css        # Styles, inlined into the page at build time
+├── scripts/
+│   ├── render.js        # cv.yaml → HTML, for the web or pdf target
+│   ├── build.js         # writes _site/
+│   └── generate-pdf.js  # prints the pdf target with Chrome
+├── assets/favicon.ico
 ├── robots.txt
 ├── sitemap.xml
 ├── CNAME

@@ -1,0 +1,94 @@
+name: Afik Bar
+headline: Senior Machine Learning Engineer & Team Lead
+tagline: Data Platform Architect | Machine Learning Systems | AI Platform Leadership
+
+contact:
+  email: jobs@afikbar.com
+  phone: "+972-52-2000126"
+  github: https://github.com/afikbar
+  linkedin: https://linkedin.com/in/afikbar
+  cvFile: assets/files/Afik_CV.pdf
+
+skills:
+  Machine Learning: Tabular Modeling, LightGBM, CatBoost, PyTorch, Feature Engineering, Model Evaluation
+  AI Systems & Agentic Engineering: System Evals & Benchmarks, Production Guardrails, Context Management
+  Data Engineering & Orchestration: Spark, Databricks, Snowflake, Airflow, Kafka, RabbitMQ
+  Backend & Infrastructure: FastAPI, Celery, Redis, Docker, Kubernetes, PostgreSQL
+
+experience:
+  - company: Pecan AI
+    title: Machine Learning Engineer Team Lead
+    date: 2022 - Present
+    highlights:
+      - >-
+        Promoted to Tech Lead (2023) and Team Lead (2024). Lead and mentor a multidisciplinary team of ML engineers,
+        backend engineers and data scientists; led multiple hiring processes and designed new ones.
+      - >-
+        Architected and led the ground-up rebuild of the AutoML platform (modeling service, ML library, model
+        registry, feature-engineering engine), which turns billions of transactional records into 500M+-row
+        modeling tables; retired 100k+ lines of legacy code.
+      - >-
+        Spearheaded a planner/executor refactor that cut latency and compute costs up to 80% (4h+ to ~45 min).
+      - >-
+        Raised model quality and transparency: training guided by the customer's business metric, tie-robust ranking
+        metrics and statistically grounded feature selection, plus customer controls (custom splits,
+        feature-engineering rules) and diagnostics (leakage detection, self-serve SHAP).
+      - >-
+        Architecting evaluation-driven LLM workflows (tool calling, guardrails) that add semantic, context-aware
+        decisions to the platform.
+
+  - company: BeyondMinds
+    title: Machine Learning Engineer
+    date: "2022"
+    highlights:
+      - >-
+        Built modular Python SDKs for the Vision, NLP and Tabular research teams, standardizing model abstractions
+        and cutting deployment friction and cycle times.
+      - >-
+        Productionized research algorithms into low-latency deployment pipelines on ClearML and BentoML, optimized
+        for scale and consistency.
+
+  - company: Optimove
+    title: Data & Machine Learning Engineer
+    date: 2021 - 2022
+    highlights:
+      - >-
+        R&D Data Lab member. Designed and built scalable production data services and ML pipelines from scratch for
+        campaign optimization on large-scale ad-provider data.
+
+  - company: Technion
+    title: Teaching Assistant
+    date: 2020 - 2022
+
+  - company: Micro Focus
+    title: Software Engineer
+    date: 2018 - 2021
+
+  - company: Ministry of Defense
+    title: GIS Analyst
+    date: 2016 - 2018
+
+education:
+  - school: Technion
+    program: B.Sc. Data Science and Engineering
+    date: 2016 - 2020
+    highlights:
+      - Graduated with honors
+
+  - school: University of Toronto
+    program: Student Exchange Program
+    date: "2018"
+
+military:
+  - organization: Combat Engineering Corps
+    role: Combat Engineer / GIS Specialist
+    date: 2012 - 2015
+
+volunteering:
+  - organization: Etgarim
+    role: Special-needs sports activities
+    date: 2022 - 2024
+
+  - organization: Tel Aviv Medical Center
+    role: Operations Research Intern
+    date: 2018 - 2019
